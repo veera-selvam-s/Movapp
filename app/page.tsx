@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import { Container, Box } from "@mui/material"
-import Navbar from "@/components/Navbar"
 import HeroSection from "@/components/HeroSection"
 import MovieSection from "@/components/MovieSection"
 import AnimatedPage from "@/components/AnimatedPage"
@@ -63,16 +62,13 @@ export default function Home() {
   if (loading) return <Loading />
 
   return (
-    <Box sx={{ bgcolor: "#0f1821", minHeight: "100vh", color: "#fff" }}>
-      <Navbar />
-      <AnimatedPage>
-        {popularMovies.length > 0 && <HeroSection movie={popularMovies[0]} />}
-        <Container maxWidth="xl" sx={{ py: 4 }}>
-          <MovieSection title="Popular Movies" movies={popularMovies} />
-          <MovieSection title="Upcoming Movies" movies={upcomingMovies} />
-          <MovieSection title="Top Rated Movies" movies={topRatedMovies} />
-        </Container>
-      </AnimatedPage>
-    </Box>
+    <AnimatedPage>
+      {popularMovies.length > 0 && <HeroSection movie={popularMovies[0]} />}
+      <Container maxWidth="xl" sx={{ py: 4 }}>
+        <MovieSection title="Popular Movies" movies={popularMovies} />
+        <MovieSection title="Upcoming Movies" movies={upcomingMovies} />
+        <MovieSection title="Top Rated Movies" movies={topRatedMovies} />
+      </Container>
+    </AnimatedPage>
   )
 }

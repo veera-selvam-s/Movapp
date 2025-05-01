@@ -1,10 +1,12 @@
 "use client";
 import type React from "react"
+import { Box } from "@mui/material"
 import { Inter } from "next/font/google"
 import { ThemeProvider, createTheme } from "@mui/material/styles"
 import CssBaseline from "@mui/material/CssBaseline"
 import { Provider } from "react-redux"
 import { store } from "@/redux/store"
+import Navbar from "@/components/Navbar";
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -46,7 +48,10 @@ export default function RootLayout({
         <Provider store={store}>
           <ThemeProvider theme={theme}>
             <CssBaseline />
-            {children}
+            <Box sx={{ bgcolor: "#0f1821", minHeight: "100vh", color: "#fff" }}>
+              <Navbar />
+              {children}
+            </Box>
           </ThemeProvider>
         </Provider>
       </body>

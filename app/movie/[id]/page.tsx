@@ -14,6 +14,7 @@ import Loading from "@/app/loading"
 import { useDispatch, useSelector } from "react-redux"
 import { addToFavorites, removeFromFavorites } from "@/redux/features/movieSlice"
 import type { RootState } from "@/redux/store"
+import { motion } from "framer-motion"
 
 export default function MovieDetailPage() {
   const { id } = useParams()
@@ -77,9 +78,6 @@ export default function MovieDetailPage() {
   const trailer = movie.videos?.results.find((video) => video.type === "Trailer" && video.site === "YouTube")
 
   return (
-    <Box sx={{ bgcolor: "#0f1821", minHeight: "100vh", color: "#fff" }}>
-      <Navbar />
-
       <AnimatedPage>
         {/* Backdrop */}
         <Box
@@ -91,25 +89,35 @@ export default function MovieDetailPage() {
           }}
         >
           <Box sx={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 0 }}>
-            <Image
-              src={backdropUrl || "/placeholder.svg"}
-              alt={movie.title}
-              fill
-              style={{ objectFit: "cover" }}
-              priority
-            />
+              <motion.div
+                  initial={{ scale: 1.2 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 10, ease: "easeOut" }}
+                  style={{ width: "100%", height: "100%", position: "relative" }}
+              >
+                <Image
+                  src={backdropUrl || "/placeholder.svg"}
+                  alt={movie.title}
+                  fill
+                  style={{ objectFit: "cover" }}
+                  priority
+                />
+              </motion.div>
             {/* Gradient Overlay */}
-            <Box
-              sx={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "100%",
-                height: "100%",
-                background: "linear-gradient(0deg, #0f1821 0%, rgba(15, 24, 33, 0.7) 50%, rgba(15, 24, 33, 0.4) 100%)",
-                zIndex: 1,
-              }}
-            />
+              <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 1.5 }}
+                  style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      height: "100%",
+                      background: "linear-gradient(0deg, #0f1821 0%, rgba(15, 24, 33, 0.7) 50%, rgba(15, 24, 33, 0.4) 100%)",
+                      zIndex: 1,
+                  }}
+              />
           </Box>
         </Box>
 
@@ -290,6 +298,5 @@ export default function MovieDetailPage() {
           )}
         </Container>
       </AnimatedPage>
-    </Box>
   )
 }

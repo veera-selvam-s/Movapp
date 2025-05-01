@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Container, Typography, Box, Grid, CircularProgress } from "@mui/material"
+import { Container, Typography, Box, CircularProgress } from "@mui/material"
 import Navbar from "@/components/Navbar"
 import MovieCard from "@/components/MovieCard"
 import TVShowFilters from "@/components/TVShowFilters"
@@ -26,7 +26,7 @@ export default function TVShowsPage() {
       setLoading(true)
       try {
         const res = await fetch(
-          `https://api.themoviedb.org/3/discover/tv?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&sort_by=${sortBy}&include_adult=false&include_null_first_air_dates=false&page=${page}`,
+            `https://api.themoviedb.org/3/discover/tv?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&sort_by=${sortBy}&include_adult=false&include_null_first_air_dates=false&page=${page}`,
         )
 
         if (!res.ok) {
@@ -71,65 +71,84 @@ export default function TVShowsPage() {
   }
 
   return (
-    <Box sx={{ bgcolor: "#0f1821", minHeight: "100vh", color: "#fff" }}>
-      <Navbar />
-      <AnimatedPage>
-        <Container maxWidth="xl" sx={{ py: 6 }}>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              mb: 6,
-              flexWrap: "wrap",
-              gap: 2,
-            }}
-          >
-            <Typography
-              variant="h4"
-              component="h1"
-              sx={{
-                fontWeight: "bold",
-                position: "relative",
-                "&:after": {
-                  content: '""',
-                  position: "absolute",
-                  bottom: "-10px",
-                  left: 0,
-                  width: "80px",
-                  height: "4px",
-                  backgroundColor: "#1c7a4c",
-                  borderRadius: "2px",
-                },
-              }}
+        <AnimatedPage>
+          <Container maxWidth="xl" sx={{ py: 6 }}>
+            <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  mb: 6,
+                  flexWrap: "wrap",
+                  gap: 2,
+                }}
             >
-              <AnimatedText text="Explore TV Shows" />
-            </Typography>
+              <Typography
+                  variant="h4"
+                  component="h1"
+                  sx={{
+                    fontWeight: "bold",
+                    position: "relative",
+                    "&:after": {
+                      content: '""',
+                      position: "absolute",
+                      bottom: "-10px",
+                      left: 0,
+                      width: "80px",
+                      height: "4px",
+                      backgroundColor: "#1c7a4c",
+                      borderRadius: "2px",
+                    },
+                  }}
+              >
+                <AnimatedText text="Explore TV Shows" />
+              </Typography>
 
-            <TVShowFilters currentSort={sortBy} onSortChange={handleSortChange} />
-          </Box>
-
-          {loading ? (
-            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "50vh" }}>
-              <CircularProgress sx={{ color: "#1c7a4c" }} />
+              <TVShowFilters currentSort={sortBy} onSortChange={handleSortChange} />
             </Box>
-          ) : (
-            <>
-              <Grid container spacing={3}>
-                {tvShows.map((show, index) => (
-                  <Grid item key={show.id} xs={6} sm={4} md={3} lg={2.4}>
-                    <MovieCard movie={show} index={index} />
-                  </Grid>
-                ))}
-              </Grid>
 
-              <Box sx={{ display: "flex", justifyContent: "center", mt: 6 }}>
-                <MoviePagination currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} />
-              </Box>
-            </>
-          )}
-        </Container>
-      </AnimatedPage>
-    </Box>
+            {loading ? (
+                <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "50vh" }}>
+                  <CircularProgress sx={{ color: "#1c7a4c" }} />
+                </Box>
+            ) : (
+                <>
+                  <Box
+                      sx={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: 3,
+                        justifyContent: {
+                          xs: "center",
+                          sm: "flex-start"
+                        }
+                      }}
+                  >
+                    {tvShows.map((show, index) => (
+                        <Box
+                            key={show.id}
+                            sx={{
+                              width: {
+                                xs: "calc(100% - 24px)",
+                                sm: "calc(50% - 24px)",
+                                md: "calc(33.333% - 24px)",
+                                lg: "calc(25% - 24px)",
+                                xl: "calc(20% - 24px)"
+                              },
+                              transition: "all 0.3s ease"
+                            }}
+                        >
+                          <MovieCard movie={show} index={index} />
+                        </Box>
+                    ))}
+                  </Box>
+
+                  <Box sx={{ display: "flex", justifyContent: "center", mt: 6 }}>
+                    <MoviePagination currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} />
+                  </Box>
+                </>
+            )}
+          </Container>
+        </AnimatedPage>
   )
 }

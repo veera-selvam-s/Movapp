@@ -78,7 +78,7 @@ const MovieTrailer = ({ trailer }: MovieTrailerProps) => {
           >
             <Close />
           </IconButton>
-          <Box sx={{ position: "relative", paddingTop: "56.25%", width: "100%" }}>
+          <Box sx={{ paddingTop: "56.25%", width: "100%" }}>
             <iframe
               width="100%"
               height="100%"

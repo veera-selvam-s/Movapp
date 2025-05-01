@@ -48,8 +48,6 @@ export default function SearchPage() {
   }, [query])
 
   return (
-    <Box sx={{ bgcolor: "#0f1821", minHeight: "100vh", color: "#fff" }}>
-      <Navbar />
       <AnimatedPage>
         <Container maxWidth="xl" sx={{ py: 6 }}>
           <Typography
@@ -128,6 +126,5 @@ export default function SearchPage() {
           )}
         </Container>
       </AnimatedPage>
-    </Box>
   )
 }
