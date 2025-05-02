@@ -149,161 +149,172 @@ export default function PersonPage() {
     const age = calculateAge(person.birthday)
 
     return (
-            <AnimatedPage>
-                <Container maxWidth="xl" sx={{ py: 6 }}>
-                    <Grid container spacing={4}>
-                        {/* Profile Image */}
-                        <Grid item xs={12} md={3}>
-                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <AnimatedPage>
+            <Container maxWidth="xl" sx={{ py: 6 }}>
+                {/* Profile Image */}
+                <div className={'flex justify-center gap-4'}>
+                    <div>
+                        <Box
+                            sx={{
+                                borderRadius: "16px",
+                                overflow: "hidden",
+                                boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.3)",
+                                width: "100%",
+                                maxWidth: 300,
+                            }}
+                        >
+                            <Image src={profileUrl || "/placeholder.svg"} alt={person.name} width={300} height={450} style={{ objectFit: "cover" }} />
+                        </Box>
+                    </div>
+                    <div>
+                        <Box sx={{ mt: 4, display: "flex", flexDirection: "column", gap: 2 }}>
+                            <Box>
+                                <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                                    Known For
+                                </Typography>
+                                <Typography variant="body1" sx={{ fontWeight: 500 }}>
+                                    {person.known_for_department}
+                                </Typography>
+                            </Box>
+
+                            {person.birthday && (
+                                <Box>
+                                    <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                                        Birthday
+                                    </Typography>
+                                    <Typography variant="body1" sx={{ fontWeight: 500 }}>
+                                        {formatDate(person.birthday)} {age !== null && `(${age} years old)`}
+                                    </Typography>
+                                </Box>
+                            )}
+
+                            {person.place_of_birth && (
+                                <Box>
+                                    <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                                        Place of Birth
+                                    </Typography>
+                                    <Typography variant="body1" sx={{ fontWeight: 500 }}>
+                                        {person.place_of_birth}
+                                    </Typography>
+                                </Box>
+                            )}
+
+                            <Box>
+                                <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                                    Gender
+                                </Typography>
+                                <Typography variant="body1" sx={{ fontWeight: 500 }}>
+                                    {getGender(person.gender)}
+                                </Typography>
+                            </Box>
+                        </Box>
+                    </div>
+                </div>
+                <Grid container spacing={4}>
+                    {/* Details */}
+                    <Grid item xs={12} md={9}>
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.2 }}
+                        >
+                            <Typography
+                                variant="h3"
+                                component="h1"
+                                sx={{
+                                    fontWeight: "bold",
+                                    mb: 4,
+                                    fontSize: { xs: "2rem", md: "2.5rem" },
+                                }}
+                            >
+                                <AnimatedText text={person.name} />
+                            </Typography>
+
+                            {person.biography && (
+                                <>
+                                    <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
+                                        Biography
+                                    </Typography>
+                                    <Typography variant="body1" sx={{ mb: 6, lineHeight: 1.7, fontSize: "1rem" }}>
+                                        {person.biography || "No biography available."}
+                                    </Typography>
+                                </>
+                            )}
+
+                            {/* Filmography */}
+                            <Typography
+                                variant="h5"
+                                sx={{
+                                    mb: 4,
+                                    fontWeight: "bold",
+                                    position: "relative",
+                                    display: "inline-block",
+                                    "&:after": {
+                                        content: '""',
+                                        position: "absolute",
+                                        bottom: "-8px",
+                                        left: 0,
+                                        width: "60px",
+                                        height: "3px",
+                                        backgroundColor: "#1c7a4c",
+                                        borderRadius: "2px",
+                                    },
+                                }}
+                            >
+                                Filmography
+                            </Typography>
+
+                            {credits.length > 0 ? (
                                 <Box
                                     sx={{
-                                        borderRadius: "16px",
-                                        overflow: "hidden",
-                                        boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.3)",
-                                        position: "relative",
-                                        aspectRatio: "2/3",
-                                        width: "100%",
-                                        maxWidth: { xs: "250px", md: "100%" },
-                                        mx: { xs: "auto", md: 0 },
+                                        display: "flex",
+                                        flexWrap: "wrap",
+                                        gap: 3,
+                                        justifyContent: { xs: "center", sm: "flex-start" }
                                     }}
                                 >
-                                    <Image src={profileUrl || "/placeholder.svg"} alt={person.name} fill style={{ objectFit: "cover" }} />
-                                </Box>
-
-                                <Box sx={{ mt: 4, display: "flex", flexDirection: "column", gap: 2 }}>
-                                    <Box>
-                                        <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
-                                            Known For
-                                        </Typography>
-                                        <Typography variant="body1" sx={{ fontWeight: 500 }}>
-                                            {person.known_for_department}
-                                        </Typography>
-                                    </Box>
-
-                                    {person.birthday && (
-                                        <Box>
-                                            <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
-                                                Birthday
-                                            </Typography>
-                                            <Typography variant="body1" sx={{ fontWeight: 500 }}>
-                                                {formatDate(person.birthday)} {age !== null && `(${age} years old)`}
-                                            </Typography>
+                                    {credits.slice(0, 12).map((credit, index) => (
+                                        <Box
+                                            key={`${credit.id}-${index}`}
+                                            sx={{
+                                                position: "relative",
+                                                width: { xs: "45%", sm: "30%", md: "22%", lg: "22%" },
+                                                minWidth: "140px",
+                                                flexGrow: 0,
+                                                flexShrink: 0
+                                            }}
+                                        >
+                                            <MovieCard movie={credit} index={index} />
+                                            {(credit.character || credit.job) && (
+                                                <Chip
+                                                    label={credit.character || credit.job}
+                                                    size="small"
+                                                    sx={{
+                                                        position: "absolute",
+                                                        bottom: 10,
+                                                        left: 10,
+                                                        bgcolor: "rgba(28, 122, 76, 0.9)",
+                                                        color: "#fff",
+                                                        zIndex: 10,
+                                                        maxWidth: "90%",
+                                                        "& .MuiChip-label": {
+                                                            overflow: "hidden",
+                                                            textOverflow: "ellipsis",
+                                                            whiteSpace: "nowrap",
+                                                        },
+                                                    }}
+                                                />
+                                            )}
                                         </Box>
-                                    )}
-
-                                    {person.place_of_birth && (
-                                        <Box>
-                                            <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
-                                                Place of Birth
-                                            </Typography>
-                                            <Typography variant="body1" sx={{ fontWeight: 500 }}>
-                                                {person.place_of_birth}
-                                            </Typography>
-                                        </Box>
-                                    )}
-
-                                    <Box>
-                                        <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
-                                            Gender
-                                        </Typography>
-                                        <Typography variant="body1" sx={{ fontWeight: 500 }}>
-                                            {getGender(person.gender)}
-                                        </Typography>
-                                    </Box>
+                                    ))}
                                 </Box>
-                            </motion.div>
-                        </Grid>
-
-                        {/* Details */}
-                        <Grid item xs={12} md={9}>
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.5, delay: 0.2 }}
-                            >
-                                <Typography
-                                    variant="h3"
-                                    component="h1"
-                                    sx={{
-                                        fontWeight: "bold",
-                                        mb: 4,
-                                        fontSize: { xs: "2rem", md: "2.5rem" },
-                                    }}
-                                >
-                                    <AnimatedText text={person.name} />
-                                </Typography>
-
-                                {person.biography && (
-                                    <>
-                                        <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
-                                            Biography
-                                        </Typography>
-                                        <Typography variant="body1" sx={{ mb: 6, lineHeight: 1.7, fontSize: "1rem" }}>
-                                            {person.biography || "No biography available."}
-                                        </Typography>
-                                    </>
-                                )}
-
-                                {/* Filmography */}
-                                <Typography
-                                    variant="h5"
-                                    sx={{
-                                        mb: 4,
-                                        fontWeight: "bold",
-                                        position: "relative",
-                                        display: "inline-block",
-                                        "&:after": {
-                                            content: '""',
-                                            position: "absolute",
-                                            bottom: "-8px",
-                                            left: 0,
-                                            width: "60px",
-                                            height: "3px",
-                                            backgroundColor: "#1c7a4c",
-                                            borderRadius: "2px",
-                                        },
-                                    }}
-                                >
-                                    Filmography
-                                </Typography>
-
-                                {credits.length > 0 ? (
-                                    <Grid container spacing={3}>
-                                        {credits.slice(0, 12).map((credit, index) => (
-                                            <Grid item key={`${credit.id}-${index}`} xs={6} sm={4} md={3} lg={3}>
-                                                <Box sx={{ position: "relative" }}>
-                                                    <MovieCard movie={credit} index={index} />
-                                                    {(credit.character || credit.job) && (
-                                                        <Chip
-                                                            label={credit.character || credit.job}
-                                                            size="small"
-                                                            sx={{
-                                                                position: "absolute",
-                                                                bottom: 10,
-                                                                left: 10,
-                                                                bgcolor: "rgba(28, 122, 76, 0.9)",
-                                                                color: "#fff",
-                                                                zIndex: 10,
-                                                                maxWidth: "90%",
-                                                                "& .MuiChip-label": {
-                                                                    overflow: "hidden",
-                                                                    textOverflow: "ellipsis",
-                                                                    whiteSpace: "nowrap",
-                                                                },
-                                                            }}
-                                                        />
-                                                    )}
-                                                </Box>
-                                            </Grid>
-                                        ))}
-                                    </Grid>
-                                ) : (
-                                    <Typography variant="body1">No known movies.</Typography>
-                                )}
-                            </motion.div>
-                        </Grid>
+                            ) : (
+                                <Typography variant="body1">No known movies.</Typography>
+                            )}
+                        </motion.div>
                     </Grid>
-                </Container>
-            </AnimatedPage>
+                </Grid>
+            </Container>
+        </AnimatedPage>
     )
 }

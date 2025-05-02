@@ -1,0 +1,32 @@
+<svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+    <!-- Drop shadow filter -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3" />
+    </filter>
+
+    <!-- Base shape with shadow -->
+    <rect x="36" y="36" width="120" height="120" rx="24" ry="24" fill="#0f1821" filter="url(#shadow)" />
+
+    <!-- Main rounded square background -->
+    <rect x="36" y="36" width="120" height="120" rx="24" ry="24" fill="#1c7a4c" />
+
+    <!-- Clapperboard top element -->
+    <path d="M36 60 L156 60 L156 54 C156 44 148 36 138 36 L54 36 C44 36 36 44 36 54 Z" fill="#0f1821" />
+
+    <!-- Clapperboard diagonal lines -->
+    <path d="M36 60 L51 36 M66 60 L81 36 M96 60 L111 36 M126 60 L141 36" stroke="#1c7a4c" stroke-width="2" />
+
+    <!-- Movie ticket shape -->
+    <path d="M58 76 C58 72, 62 72, 62 76 L62 136 C62 140, 58 140, 58 136 L58 76 Z" fill="#0f1821" />
+    <rect x="62" y="76" width="72" height="60" rx="4" ry="4" fill="#fff" />
+
+    <!-- "M" stylized -->
+    <path d="M74 94 L82 94 L98 120 L114 94 L122 94 L122 136 L112 136 L112 112 L98 134 L84 112 L84 136 L74 136 Z" fill="#1c7a4c" />
+
+    <!-- Star rating elements -->
+    <circle cx="74" cy="82" r="4" fill="#1c7a4c" />
+    <circle cx="86" cy="82" r="4" fill="#1c7a4c" />
+    <circle cx="98" cy="82" r="4" fill="#1c7a4c" />
+    <circle cx="110" cy="82" r="4" fill="#1c7a4c" />
+    <circle cx="122" cy="82" r="4" fill="#1c7a4c" />
+</svg>

@@ -21,6 +21,7 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { usePathname } from "next/navigation"
 import { searchMovies } from "@/lib/actions"
+import Image from "next/image";
 
 const Search = styled("div")(({ theme }) => ({
   position: "relative",
@@ -210,7 +211,10 @@ const Navbar = () => {
                 }}
               >
                 <Link href="/" style={{ textDecoration: "none", color: "inherit" }}>
-                  Movapp
+                  <div className={'flex gap-2 items-center'}>
+                    <Image src={"/icon.svg"} alt={'logo'} width={50} height={50} style={{ objectFit: "cover" }} />
+                    <div>Movapp</div>
+                  </div>
                 </Link>
               </Typography>
             </motion.div>

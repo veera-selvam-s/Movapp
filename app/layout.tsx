@@ -3,6 +3,7 @@ import type React from "react"
 import { Box } from "@mui/material"
 import { Inter } from "next/font/google"
 import { ThemeProvider, createTheme } from "@mui/material/styles"
+import EmotionRegistry from "@/components/EmotionRegistry";
 import CssBaseline from "@mui/material/CssBaseline"
 import { Provider } from "react-redux"
 import { store } from "@/redux/store"
@@ -47,11 +48,13 @@ export default function RootLayout({
       <body className={inter.style.className}>
         <Provider store={store}>
           <ThemeProvider theme={theme}>
-            <CssBaseline />
-            <Box sx={{ bgcolor: "#0f1821", minHeight: "100vh", color: "#fff" }}>
-              <Navbar />
-              {children}
-            </Box>
+            <EmotionRegistry>
+              <CssBaseline />
+              <Box sx={{ bgcolor: "#0f1821", minHeight: "100vh", color: "#fff" }}>
+                <Navbar />
+                {children}
+              </Box>
+            </EmotionRegistry>
           </ThemeProvider>
         </Provider>
       </body>

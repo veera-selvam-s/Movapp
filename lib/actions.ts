@@ -5,8 +5,6 @@ import { redirect } from "next/navigation"
 
 // Example server action to add a movie to favorites (in a real app, this would save to a database)
 export async function addToFavorites(movieId: number) {
-  // In a real app, you would save to a database here
-  console.log(`Adding movie ${movieId} to favorites`)
 
   // Revalidate the my-list page
   revalidatePath("/my-list")
@@ -17,8 +15,6 @@ export async function addToFavorites(movieId: number) {
 
 // Example server action to remove a movie from favorites
 export async function removeFromFavorites(movieId: number) {
-  // In a real app, you would remove from a database here
-  console.log(`Removing movie ${movieId} from favorites`)
 
   // Revalidate the my-list page
   revalidatePath("/my-list")

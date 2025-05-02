@@ -71,84 +71,84 @@ export default function TVShowsPage() {
   }
 
   return (
-        <AnimatedPage>
-          <Container maxWidth="xl" sx={{ py: 6 }}>
-            <Box
+      <AnimatedPage>
+        <Container maxWidth="xl" sx={{ py: 6 }}>
+          <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mb: 6,
+                flexWrap: "wrap",
+                gap: 2,
+              }}
+          >
+            <Typography
+                variant="h4"
+                component="h1"
                 sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  mb: 6,
-                  flexWrap: "wrap",
-                  gap: 2,
+                  fontWeight: "bold",
+                  position: "relative",
+                  "&:after": {
+                    content: '""',
+                    position: "absolute",
+                    bottom: "-10px",
+                    left: 0,
+                    width: "80px",
+                    height: "4px",
+                    backgroundColor: "#1c7a4c",
+                    borderRadius: "2px",
+                  },
                 }}
             >
-              <Typography
-                  variant="h4"
-                  component="h1"
-                  sx={{
-                    fontWeight: "bold",
-                    position: "relative",
-                    "&:after": {
-                      content: '""',
-                      position: "absolute",
-                      bottom: "-10px",
-                      left: 0,
-                      width: "80px",
-                      height: "4px",
-                      backgroundColor: "#1c7a4c",
-                      borderRadius: "2px",
-                    },
-                  }}
-              >
-                <AnimatedText text="Explore TV Shows" />
-              </Typography>
+              <AnimatedText text="Explore TV Shows" />
+            </Typography>
 
-              <TVShowFilters currentSort={sortBy} onSortChange={handleSortChange} />
-            </Box>
+            <TVShowFilters currentSort={sortBy} onSortChange={handleSortChange} />
+          </Box>
 
-            {loading ? (
-                <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "50vh" }}>
-                  <CircularProgress sx={{ color: "#1c7a4c" }} />
+          {loading ? (
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "50vh" }}>
+                <CircularProgress sx={{ color: "#1c7a4c" }} />
+              </Box>
+          ) : (
+              <>
+                <Box
+                    sx={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: 3,
+                      justifyContent: {
+                        xs: "center",
+                        sm: "flex-start"
+                      }
+                    }}
+                >
+                  {tvShows.map((show, index) => (
+                      <Box
+                          key={show.id}
+                          sx={{
+                            width: {
+                              xs: "calc(100% - 24px)",
+                              sm: "calc(50% - 24px)",
+                              md: "calc(33.333% - 24px)",
+                              lg: "calc(25% - 24px)",
+                              xl: "calc(20% - 24px)"
+                            },
+                            transition: "all 0.3s ease"
+                          }}
+                      >
+                        <MovieCard movie={show} index={index} />
+                      </Box>
+                  ))}
                 </Box>
-            ) : (
-                <>
-                  <Box
-                      sx={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: 3,
-                        justifyContent: {
-                          xs: "center",
-                          sm: "flex-start"
-                        }
-                      }}
-                  >
-                    {tvShows.map((show, index) => (
-                        <Box
-                            key={show.id}
-                            sx={{
-                              width: {
-                                xs: "calc(100% - 24px)",
-                                sm: "calc(50% - 24px)",
-                                md: "calc(33.333% - 24px)",
-                                lg: "calc(25% - 24px)",
-                                xl: "calc(20% - 24px)"
-                              },
-                              transition: "all 0.3s ease"
-                            }}
-                        >
-                          <MovieCard movie={show} index={index} />
-                        </Box>
-                    ))}
-                  </Box>
 
-                  <Box sx={{ display: "flex", justifyContent: "center", mt: 6 }}>
-                    <MoviePagination currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} />
-                  </Box>
-                </>
-            )}
-          </Container>
-        </AnimatedPage>
+                <Box sx={{ display: "flex", justifyContent: "center", mt: 6 }}>
+                  <MoviePagination currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} />
+                </Box>
+              </>
+          )}
+        </Container>
+      </AnimatedPage>
   )
 }
