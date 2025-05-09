@@ -5,7 +5,6 @@ import { Container, Typography, Box, Grid, Chip, Rating, Button } from "@mui/mat
 import { Add, Favorite } from "@mui/icons-material"
 import Image from "next/image"
 import { useParams } from "next/navigation"
-import Navbar from "@/components/Navbar"
 import AnimatedPage from "@/components/AnimatedPage"
 import CastSection from "@/components/CastSection"
 import MovieTrailer from "@/components/MovieTrailer"
@@ -16,6 +15,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { addToFavorites, removeFromFavorites } from "@/redux/features/movieSlice"
 import type { RootState } from "@/redux/store"
 import { motion } from "framer-motion"
+import StreamingSection from "@/components/StreamingSection"
 
 export default function MovieDetailPage() {
     const { id } = useParams()
@@ -24,12 +24,13 @@ export default function MovieDetailPage() {
     const dispatch = useDispatch()
     const favorites = useSelector((state: RootState) => state.movies.favorites)
     const isFavorite = favorites.includes(Number(id))
+    const [isPrivateMode, setIsPrivateMode] = useState(false)
 
     useEffect(() => {
         const fetchMovieDetails = async () => {
             try {
                 const res = await fetch(
-                    `https://api.themoviedb.org/3/movie/${id}?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&append_to_response=credits,videos`,
+                    `https://api.themoviedb.org/3/movie/${id}?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&append_to_response=credits,videos,external_ids`,
                     { next: { revalidate: 3600 } },
                 )
 
@@ -48,6 +49,12 @@ export default function MovieDetailPage() {
 
         fetchMovieDetails()
     }, [id])
+
+    useEffect(() => {
+        // Check if private mode is enabled in localStorage
+        const privateMode = localStorage.getItem("privateMode") === "true"
+        setIsPrivateMode(privateMode)
+    }, [])
 
     const handleFavoriteToggle = () => {
         if (movie) {
@@ -305,8 +312,16 @@ export default function MovieDetailPage() {
                 </Grid>
 
                 {/* Cast */}
-                {movie.credits?.cast && movie.credits.cast.length > 0 && (
-                    <CastSection cast={movie.credits.cast.slice(0, 12)} />
+                {movie.credits?.cast && movie.credits.cast.length > 0 && <CastSection cast={movie.credits.cast.slice(0, 12)} />}
+
+                {/* Streaming Section - Only visible in private mode */}
+                {isPrivateMode && movie && (
+                    <StreamingSection
+                        movieId={Number(id)}
+                        imdbId={movie.external_ids?.imdb_id}
+                        title={movie.title}
+                        type="movie"
+                    />
                 )}
             </Container>
         </AnimatedPage>

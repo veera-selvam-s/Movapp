@@ -22,6 +22,7 @@ import { usePathname } from "next/navigation"
 import Image from "next/image"
 import GenreMenu from "./GenreMenu"
 import SearchBar from "./SearchBar"
+import SettingsModal from "./SettingsModal"
 
 const NavLink = ({ href, text, pathname }) => {
     const isActive = pathname === href
@@ -64,12 +65,17 @@ const NavLink = ({ href, text, pathname }) => {
 const Navbar = () => {
     const [mobileOpen, setMobileOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
+    const [settingsModalOpen, setSettingsModalOpen] = useState(false)
     const theme = useTheme()
     const isMobile = useMediaQuery(theme.breakpoints.down("md"))
     const pathname = usePathname()
 
     const handleDrawerToggle = () => {
         setMobileOpen(!mobileOpen)
+    }
+
+    const handleLogoDoubleClick = () => {
+        setSettingsModalOpen(true)
     }
 
     useEffect(() => {
@@ -171,7 +177,7 @@ const Navbar = () => {
                                 }}
                             >
                                 <Link href="/" style={{ textDecoration: "none", color: "inherit" }}>
-                                    <div className={"flex gap-2 items-center"}>
+                                    <div className={"flex gap-2 items-center"} onDoubleClick={handleLogoDoubleClick}>
                                         <Image src={"/icon.svg"} alt={"logo"} width={50} height={50} style={{ objectFit: "cover" }} />
                                         <div>Movapp</div>
                                     </div>
@@ -215,6 +221,7 @@ const Navbar = () => {
                     </Drawer>
                 </AnimatePresence>
             </AppBar>
+            <SettingsModal open={settingsModalOpen} onClose={() => setSettingsModalOpen(false)} />
         </motion.div>
     )
 }
