@@ -1,0 +1,8 @@
+{
+  "/category/[id]/page": "app/category/[id]/page.js",
+  "/tv-shows/page": "app/tv-shows/page.js",
+  "/my-list/page": "app/my-list/page.js",
+  "/movie/[id]/page": "app/movie/[id]/page.js",
+  "/page": "app/page.js",
+  "/tvshow/[id]/page": "app/tvshow/[id]/page.js"
+}

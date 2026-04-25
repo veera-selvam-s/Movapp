@@ -1,26 +1,30 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { Typography, Box, Rating } from "@mui/material"
-import { styled } from "@mui/material/styles"
-import { motion } from "framer-motion"
-import Link from "next/link"
-import { Heart, Play } from "lucide-react"
-import { useDispatch, useSelector } from "react-redux"
-import { addToFavorites, removeFromFavorites } from "@/redux/features/movieSlice"
-import type { RootState } from "@/redux/store"
+import { useState } from "react";
+import { Typography, Box, Rating } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { Heart, Play } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addToFavorites,
+  removeFromFavorites,
+} from "@/redux/features/movieSlice";
+import type { RootState } from "@/redux/store";
 
 interface MovieCardProps {
   movie: {
-    id: number
-    title: string
-    poster_path: string | null
-    vote_average: number
-    release_date: string
-  }
-  index?: number
+    id: number;
+    title: string;
+    poster_path: string | null;
+    vote_average: number;
+    release_date: string;
+  };
+  index?: number;
+  type?: "movie" | "tvshow";
 }
 
 const StyledCard = styled(motion.div)(({ theme }) => ({
@@ -34,14 +38,14 @@ const StyledCard = styled(motion.div)(({ theme }) => ({
   borderRadius: "16px",
   border: "1px solid rgba(255, 255, 255, 0.1)",
   transition: "all 0.3s ease-in-out",
-}))
+}));
 
 const StyledCardMedia = styled(Box)({
   position: "relative",
   height: 0,
   paddingTop: "150%", // 2:3 aspect ratio
   overflow: "hidden",
-})
+});
 
 const GlassOverlay = styled(motion.div)({
   position: "absolute",
@@ -52,7 +56,7 @@ const GlassOverlay = styled(motion.div)({
   backdropFilter: "blur(8px)",
   padding: "16px",
   borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-})
+});
 
 const ActionButton = styled(motion.button)({
   background: "rgba(255, 255, 255, 0.1)",
@@ -66,39 +70,49 @@ const ActionButton = styled(motion.button)({
   cursor: "pointer",
   color: "#fff",
   backdropFilter: "blur(5px)",
-})
+});
 
-const MovieCard = ({ movie, index = 0 }: MovieCardProps) => {
-  const [isHovered, setIsHovered] = useState(false)
-  const dispatch = useDispatch()
-  const favorites = useSelector((state: RootState) => state.movies.favorites)
-  const isFavorite = favorites.includes(movie.id)
+const MovieCard = ({ movie, index = 0, type = "movie" }: MovieCardProps) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const dispatch = useDispatch();
+  const favorites = useSelector((state: RootState) => state.movies.favorites);
+  const isFavorite = favorites.includes(movie.id);
 
-  const imageUrl = movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : "/placeholder.svg"
+  const imageUrl = movie.poster_path
+    ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+    : "/placeholder.svg";
 
-  const releaseYear = movie.release_date ? new Date(movie.release_date).getFullYear() : ""
+  const releaseYear = movie.release_date
+    ? new Date(movie.release_date).getFullYear()
+    : "";
 
   const handleFavoriteToggle = (e: React.MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
+    e.preventDefault();
+    e.stopPropagation();
 
     if (isFavorite) {
-      dispatch(removeFromFavorites(movie.id))
+      dispatch(removeFromFavorites(movie.id));
       // Remove from localStorage
-      const storedFavorites = JSON.parse(localStorage.getItem("favorites") || "[]")
-      const updatedFavorites = storedFavorites.filter((id: number) => id !== movie.id)
-      localStorage.setItem("favorites", JSON.stringify(updatedFavorites))
+      const storedFavorites = JSON.parse(
+        localStorage.getItem("favorites") || "[]",
+      );
+      const updatedFavorites = storedFavorites.filter(
+        (id: number) => id !== movie.id,
+      );
+      localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
     } else {
-      dispatch(addToFavorites(movie.id))
+      dispatch(addToFavorites(movie.id));
       // Add to localStorage
-      const storedFavorites = JSON.parse(localStorage.getItem("favorites") || "[]")
-      storedFavorites.push(movie.id)
-      localStorage.setItem("favorites", JSON.stringify(storedFavorites))
+      const storedFavorites = JSON.parse(
+        localStorage.getItem("favorites") || "[]",
+      );
+      storedFavorites.push(movie.id);
+      localStorage.setItem("favorites", JSON.stringify(storedFavorites));
     }
-  }
+  };
 
   return (
-    <Link href={`/movie/${movie.id}`} style={{ textDecoration: "none" }}>
+    <Link href={`/${type}/${movie.id}`} style={{ textDecoration: "none" }}>
       <StyledCard
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -153,7 +167,13 @@ const MovieCard = ({ movie, index = 0 }: MovieCardProps) => {
               animate={{ scale: isHovered ? 1 : 0 }}
               transition={{ duration: 0.3, type: "spring" }}
             >
-              <ActionButton whileHover={{ scale: 1.1, background: "rgba(28, 122, 76, 0.8)" }} whileTap={{ scale: 0.9 }}>
+              <ActionButton
+                whileHover={{
+                  scale: 1.1,
+                  background: "rgba(28, 122, 76, 0.8)",
+                }}
+                whileTap={{ scale: 0.9 }}
+              >
                 <Play size={20} />
               </ActionButton>
             </motion.div>
@@ -176,7 +196,10 @@ const MovieCard = ({ movie, index = 0 }: MovieCardProps) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 + 0.3, duration: 0.3 }}
           >
-            <Typography variant="body2" sx={{ fontWeight: "bold", color: "#fff" }}>
+            <Typography
+              variant="body2"
+              sx={{ fontWeight: "bold", color: "#fff" }}
+            >
               {movie.vote_average.toFixed(1)}
             </Typography>
           </motion.div>
@@ -202,7 +225,13 @@ const MovieCard = ({ movie, index = 0 }: MovieCardProps) => {
           >
             {movie.title} {releaseYear && `(${releaseYear})`}
           </Typography>
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
             <Rating
               value={movie.vote_average / 2}
               precision={0.5}
@@ -218,7 +247,10 @@ const MovieCard = ({ movie, index = 0 }: MovieCardProps) => {
             <motion.div
               whileHover={{ scale: 1.2 }}
               whileTap={{ scale: 0.9 }}
-              style={{ cursor: "pointer", color: isFavorite ? "#ff6b6b" : "inherit" }}
+              style={{
+                cursor: "pointer",
+                color: isFavorite ? "#ff6b6b" : "inherit",
+              }}
               onClick={handleFavoriteToggle}
             >
               <Heart size={18} fill={isFavorite ? "#ff6b6b" : "none"} />
@@ -227,7 +259,7 @@ const MovieCard = ({ movie, index = 0 }: MovieCardProps) => {
         </GlassOverlay>
       </StyledCard>
     </Link>
-  )
-}
+  );
+};
 
-export default MovieCard
+export default MovieCard;

@@ -157,3 +157,4 @@ const GenreMenu = () => {
 }
 
 export default GenreMenu
+
