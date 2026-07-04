@@ -1,7 +1,7 @@
 "use client"
 
 import { Box, Typography, Grid } from "@mui/material"
-import { motion } from "framer-motion"
+import { motion, type Variants } from "framer-motion"
 import Image from "next/image"
 import { useRef } from "react"
 import { useInView } from "framer-motion"
@@ -22,7 +22,7 @@ const CastSection = ({ cast }: CastSectionProps) => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.2 })
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -33,7 +33,7 @@ const CastSection = ({ cast }: CastSectionProps) => {
     },
   }
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
@@ -79,7 +79,7 @@ const CastSection = ({ cast }: CastSectionProps) => {
       </motion.div>
 
       <Grid container spacing={2} justifyContent={'center'}>
-        {cast.map((person, index) => (
+        {cast.map((person) => (
           <Grid item key={person.id} xs={6} sm={4} md={2}>
             <Link href={`/person/${person.id}`} style={{ textDecoration: "none", color: "inherit" }}>
               <motion.div variants={itemVariants}>

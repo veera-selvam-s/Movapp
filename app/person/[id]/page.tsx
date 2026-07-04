@@ -41,9 +41,9 @@ export default function PersonPage() {
         const fetchPersonDetails = async () => {
             try {
                 const [personRes, creditsRes] = await Promise.all([
-                    fetch(`https://api.themoviedb.org/3/person/${id}?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US`),
+                    fetch(`/api/tmdb/person/${id}?language=en-US`),
                     fetch(
-                        `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US`,
+                        `/api/tmdb/person/${id}/movie_credits?language=en-US`,
                     ),
                 ])
 

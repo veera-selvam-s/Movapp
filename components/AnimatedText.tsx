@@ -1,32 +1,19 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, type Variants } from "framer-motion"
+import type { ElementType } from "react"
 
 interface AnimatedTextProps {
   text: string
-  el?: keyof JSX.IntrinsicElements
+  el?: ElementType
   className?: string
   once?: boolean
   delay?: number
 }
 
-const defaultAnimations = {
-  hidden: {
-    opacity: 0,
-    y: 20,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.1,
-    },
-  },
-}
-
 export default function AnimatedText({
   text,
-  el: Wrapper = "p",
+  el: _Wrapper = "p",
   className,
   once = true,
   delay = 0,
@@ -35,7 +22,7 @@ export default function AnimatedText({
   const words = text.split(" ")
 
   // Create animation variants
-  const container = {
+  const container: Variants = {
     hidden: { opacity: 0 },
     visible: (i = 1) => ({
       opacity: 1,
@@ -43,7 +30,7 @@ export default function AnimatedText({
     }),
   }
 
-  const child = {
+  const child: Variants = {
     visible: {
       opacity: 1,
       y: 0,

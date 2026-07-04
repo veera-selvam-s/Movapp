@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Container, Typography, Box, CircularProgress } from "@mui/material";
-import Navbar from "@/components/Navbar";
 import MovieCard from "@/components/MovieCard";
 import TVShowFilters from "@/components/TVShowFilters";
 import MoviePagination from "@/components/MoviePagination";
@@ -26,7 +25,7 @@ export default function TVShowsPage() {
       setLoading(true);
       try {
         const res = await fetch(
-          `https://api.themoviedb.org/3/discover/tv?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&sort_by=${sortBy}&include_adult=false&include_null_first_air_dates=false&page=${page}`,
+          `/api/tmdb/discover/tv?language=en-US&sort_by=${sortBy}&include_adult=false&include_null_first_air_dates=false&page=${page}`,
         );
 
         if (!res.ok) {

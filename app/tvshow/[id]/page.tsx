@@ -29,6 +29,8 @@ import {
 import type { RootState } from "@/redux/store";
 import { motion } from "framer-motion";
 import StreamingSection from "@/components/StreamingSection";
+import { hasFavorite, toggleStoredFavorite } from "@/lib/favorites";
+import type { FavoriteItem } from "@/lib/types";
 
 interface TVShowDetail {
   id: number;
@@ -112,15 +114,15 @@ export default function TVShowDetailPage() {
   const [seasonsLoading, setSeasonsLoading] = useState(false);
   const dispatch = useDispatch();
   const favorites = useSelector((state: RootState) => state.movies.favorites);
-  const isFavorite = favorites.includes(Number(id));
+  const favorite: FavoriteItem = { id: Number(id), mediaType: "tv" };
+  const isFavorite = hasFavorite(favorites, favorite);
   const [isPrivateMode, setIsPrivateMode] = useState(false);
 
   useEffect(() => {
     const fetchTVShowDetails = async () => {
       try {
         const res = await fetch(
-          `https://api.themoviedb.org/3/tv/${id}?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&append_to_response=credits,videos,external_ids`,
-          { next: { revalidate: 3600 } },
+          `/api/tmdb/tv/${id}?language=en-US&append_to_response=credits,videos,external_ids`,
         );
 
         if (!res.ok) {
@@ -138,7 +140,7 @@ export default function TVShowDetailPage() {
             .filter((s: { season_number: number }) => s.season_number > 0) // Skip specials (season 0)
             .map(async (season: { season_number: number }) => {
               const seasonRes = await fetch(
-                `https://api.themoviedb.org/3/tv/${id}/season/${season.season_number}?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US`,
+                `/api/tmdb/tv/${id}/season/${season.season_number}?language=en-US`,
               );
               if (!seasonRes.ok) return null;
               return await seasonRes.json();
@@ -165,22 +167,11 @@ export default function TVShowDetailPage() {
   const handleFavoriteToggle = () => {
     if (tvShow) {
       if (isFavorite) {
-        dispatch(removeFromFavorites(tvShow.id));
-        const storedFavorites = JSON.parse(
-          localStorage.getItem("favorites") || "[]",
-        );
-        const updatedFavorites = storedFavorites.filter(
-          (favId: number) => favId !== tvShow.id,
-        );
-        localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
+        dispatch(removeFromFavorites(favorite));
       } else {
-        dispatch(addToFavorites(tvShow.id));
-        const storedFavorites = JSON.parse(
-          localStorage.getItem("favorites") || "[]",
-        );
-        storedFavorites.push(tvShow.id);
-        localStorage.setItem("favorites", JSON.stringify(storedFavorites));
+        dispatch(addToFavorites(favorite));
       }
+      toggleStoredFavorite(favorite);
     }
   };
 
@@ -475,7 +466,7 @@ export default function TVShowDetailPage() {
               </Button>
             </Box>
 
-            <WatchProviders movieId={Number(id)} />
+            <WatchProviders movieId={Number(id)} mediaType="tv" />
           </Grid>
         </Grid>
 

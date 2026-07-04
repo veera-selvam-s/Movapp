@@ -14,7 +14,7 @@ export async function addToFavorites(movieId: number) {
 }
 
 // Example server action to remove a movie from favorites
-export async function removeFromFavorites(movieId: number) {
+export async function removeFromFavorites(_movieId: number) {
 
   // Revalidate the my-list page
   revalidatePath("/my-list")

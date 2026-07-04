@@ -16,6 +16,8 @@ import { addToFavorites, removeFromFavorites } from "@/redux/features/movieSlice
 import type { RootState } from "@/redux/store"
 import { motion } from "framer-motion"
 import StreamingSection from "@/components/StreamingSection"
+import { hasFavorite, toggleStoredFavorite } from "@/lib/favorites"
+import type { FavoriteItem } from "@/lib/types"
 
 export default function MovieDetailPage() {
     const { id } = useParams()
@@ -23,15 +25,15 @@ export default function MovieDetailPage() {
     const [loading, setLoading] = useState(true)
     const dispatch = useDispatch()
     const favorites = useSelector((state: RootState) => state.movies.favorites)
-    const isFavorite = favorites.includes(Number(id))
+    const favorite: FavoriteItem = { id: Number(id), mediaType: "movie" }
+    const isFavorite = hasFavorite(favorites, favorite)
     const [isPrivateMode, setIsPrivateMode] = useState(false)
 
     useEffect(() => {
         const fetchMovieDetails = async () => {
             try {
                 const res = await fetch(
-                    `https://api.themoviedb.org/3/movie/${id}?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&append_to_response=credits,videos,external_ids`,
-                    { next: { revalidate: 3600 } },
+                    `/api/tmdb/movie/${id}?language=en-US&append_to_response=credits,videos,external_ids`,
                 )
 
                 if (!res.ok) {
@@ -59,18 +61,11 @@ export default function MovieDetailPage() {
     const handleFavoriteToggle = () => {
         if (movie) {
             if (isFavorite) {
-                dispatch(removeFromFavorites(movie.id))
-                // Remove from localStorage
-                const storedFavorites = JSON.parse(localStorage.getItem("favorites") || "[]")
-                const updatedFavorites = storedFavorites.filter((favId: number) => favId !== movie.id)
-                localStorage.setItem("favorites", JSON.stringify(updatedFavorites))
+                dispatch(removeFromFavorites(favorite))
             } else {
-                dispatch(addToFavorites(movie.id))
-                // Add to localStorage
-                const storedFavorites = JSON.parse(localStorage.getItem("favorites") || "[]")
-                storedFavorites.push(movie.id)
-                localStorage.setItem("favorites", JSON.stringify(storedFavorites))
+                dispatch(addToFavorites(favorite))
             }
+            toggleStoredFavorite(favorite)
         }
     }
 
@@ -265,13 +260,13 @@ export default function MovieDetailPage() {
                                 </Grid>
                             )}
 
-                            {movie.budget > 0 && (
+                            {Boolean(movie.budget && movie.budget > 0) && (
                                 <Grid item xs={12} sm={4}>
                                     <Typography variant="subtitle2" sx={{ color: "rgba(255,255,255,0.7)" }}>
                                         Budget
                                     </Typography>
                                     <Typography variant="body1" sx={{ fontWeight: 500 }}>
-                                        ${(movie.budget / 1000000).toFixed(1)}M
+                                        ${((movie.budget ?? 0) / 1000000).toFixed(1)}M
                                     </Typography>
                                 </Grid>
                             )}

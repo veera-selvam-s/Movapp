@@ -1,10 +1,12 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
+import { favoriteKey, readFavorites } from "@/lib/favorites"
+import type { FavoriteItem } from "@/lib/types"
 
 interface Movie {
   id: number
   title: string
-  poster_path: string
-  backdrop_path: string
+  poster_path: string | null
+  backdrop_path: string | null
   vote_average: number
   overview: string
   release_date: string
@@ -12,17 +14,11 @@ interface Movie {
 
 interface MovieState {
   movies: Movie[]
-  favorites: number[]
+  favorites: FavoriteItem[]
 }
 
 // Initialize state with localStorage favorites if available
-const getFavoritesFromStorage = (): number[] => {
-  if (typeof window !== "undefined") {
-    const storedFavorites = localStorage.getItem("favorites")
-    return storedFavorites ? JSON.parse(storedFavorites) : []
-  }
-  return []
-}
+const getFavoritesFromStorage = (): FavoriteItem[] => readFavorites()
 
 const initialState: MovieState = {
   movies: [],
@@ -36,17 +32,20 @@ export const movieSlice = createSlice({
     setMovies: (state, action: PayloadAction<Movie[]>) => {
       state.movies = action.payload
     },
-    addToFavorites: (state, action: PayloadAction<number>) => {
-      if (!state.favorites.includes(action.payload)) {
+    setFavorites: (state, action: PayloadAction<FavoriteItem[]>) => {
+      state.favorites = action.payload
+    },
+    addToFavorites: (state, action: PayloadAction<FavoriteItem>) => {
+      if (!state.favorites.some((favorite) => favoriteKey(favorite) === favoriteKey(action.payload))) {
         state.favorites.push(action.payload)
       }
     },
-    removeFromFavorites: (state, action: PayloadAction<number>) => {
-      state.favorites = state.favorites.filter((id) => id !== action.payload)
+    removeFromFavorites: (state, action: PayloadAction<FavoriteItem>) => {
+      state.favorites = state.favorites.filter((favorite) => favoriteKey(favorite) !== favoriteKey(action.payload))
     },
   },
 })
 
-export const { setMovies, addToFavorites, removeFromFavorites } = movieSlice.actions
+export const { setMovies, setFavorites, addToFavorites, removeFromFavorites } = movieSlice.actions
 
 export default movieSlice.reducer

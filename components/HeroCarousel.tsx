@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { Box, Typography, Container, useMediaQuery, useTheme } from "@mui/material"
 import { ChevronLeft, ChevronRight } from "@mui/icons-material"
 import { motion, AnimatePresence } from "framer-motion"
@@ -17,25 +17,23 @@ const HeroCarousel = ({ movies }: HeroCarouselProps) => {
     const theme = useTheme()
     const isMobile = useMediaQuery(theme.breakpoints.down("md"))
     const [currentIndex, setCurrentIndex] = useState(0)
-    const [isLoading, setIsLoading] = useState(false)
 
     const currentMovie = movies[currentIndex]
 
+    const handleNext = useCallback(() => {
+        setCurrentIndex((prevIndex) => (prevIndex === movies.length - 1 ? 0 : prevIndex + 1))
+    }, [movies.length])
+
     useEffect(() => {
-        // Auto-advance the carousel every 8 seconds
         const interval = setInterval(() => {
             handleNext()
         }, 8000)
 
         return () => clearInterval(interval)
-    }, [currentIndex, movies.length])
+    }, [handleNext])
 
     const handlePrev = () => {
         setCurrentIndex((prevIndex) => (prevIndex === 0 ? movies.length - 1 : prevIndex - 1))
-    }
-
-    const handleNext = () => {
-        setCurrentIndex((prevIndex) => (prevIndex === movies.length - 1 ? 0 : prevIndex + 1))
     }
 
     if (!movies.length) {

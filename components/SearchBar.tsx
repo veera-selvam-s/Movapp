@@ -134,7 +134,7 @@ const SearchBar = () => {
     const searchMovies = async (query: string) => {
         try {
             const res = await fetch(
-                `https://api.themoviedb.org/3/search/movie?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&query=${query}&page=1&include_adult=false`,
+                `/api/tmdb/search/movie?language=en-US&query=${encodeURIComponent(query)}&page=1&include_adult=false`,
             )
 
             if (!res.ok) {

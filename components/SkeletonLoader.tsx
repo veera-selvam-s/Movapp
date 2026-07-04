@@ -1,7 +1,7 @@
 "use client"
 
 import { Box, Skeleton } from "@mui/material"
-import { motion } from "framer-motion"
+import { motion, type Variants } from "framer-motion"
 
 interface SkeletonLoaderProps {
     type: "movie" | "hero" | "detail" | "person" | "cast" | "grid" | "text"
@@ -11,7 +11,7 @@ interface SkeletonLoaderProps {
 }
 
 export default function SkeletonLoader({ type, count = 5, width, height }: SkeletonLoaderProps) {
-    const pulseAnimation = {
+    const pulseAnimation: Variants = {
         initial: { opacity: 0.6 },
         animate: {
             opacity: [0.6, 1, 0.6],
@@ -103,13 +103,14 @@ export default function SkeletonLoader({ type, count = 5, width, height }: Skele
                                 {/* Poster */}
                                 <Skeleton
                                     variant="rectangular"
-                                    width={{ xs: "70%", sm: "40%", md: "25%" }}
+                                    width="100%"
                                     height={0}
                                     sx={{
                                         paddingTop: { xs: "105%", sm: "60%", md: "37.5%" },
                                         bgcolor: "rgba(255,255,255,0.15)",
                                         borderRadius: "16px",
                                         mx: { xs: "auto", md: 0 },
+                                        maxWidth: { xs: "70%", sm: "40%", md: "25%" },
                                     }}
                                 />
 
@@ -160,13 +161,14 @@ export default function SkeletonLoader({ type, count = 5, width, height }: Skele
                             {/* Profile Image */}
                             <Skeleton
                                 variant="rectangular"
-                                width={{ xs: "70%", sm: "40%", md: "25%" }}
+                                width="100%"
                                 height={0}
                                 sx={{
                                     paddingTop: { xs: "105%", sm: "60%", md: "37.5%" },
                                     bgcolor: "rgba(255,255,255,0.15)",
                                     borderRadius: "16px",
                                     mx: { xs: "auto", md: 0 },
+                                    maxWidth: { xs: "70%", sm: "40%", md: "25%" },
                                 }}
                             />
 

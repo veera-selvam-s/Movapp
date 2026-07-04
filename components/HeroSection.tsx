@@ -20,6 +20,8 @@ import AnimatedText from "./AnimatedText"
 import { useDispatch, useSelector } from "react-redux"
 import { addToFavorites, removeFromFavorites } from "@/redux/features/movieSlice"
 import type { RootState } from "@/redux/store"
+import { hasFavorite, toggleStoredFavorite } from "@/lib/favorites"
+import type { FavoriteItem } from "@/lib/types"
 
 interface HeroSectionProps {
   movie: Movie
@@ -31,7 +33,8 @@ const HeroSection = ({ movie }: HeroSectionProps) => {
   const [trailerOpen, setTrailerOpen] = useState(false)
   const dispatch = useDispatch()
   const favorites = useSelector((state: RootState) => state.movies.favorites)
-  const isFavorite = favorites.includes(movie.id)
+  const favorite: FavoriteItem = { id: movie.id, mediaType: "movie" }
+  const isFavorite = hasFavorite(favorites, favorite)
 
   if (!movie) return null
 
@@ -41,7 +44,7 @@ const HeroSection = ({ movie }: HeroSectionProps) => {
   const handleTrailerClick = async () => {
     try {
       const res = await fetch(
-        `https://api.themoviedb.org/3/movie/${movie.id}/videos?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US`,
+        `/api/tmdb/movie/${movie.id}/videos?language=en-US`,
       )
 
       if (!res.ok) {
@@ -64,18 +67,11 @@ const HeroSection = ({ movie }: HeroSectionProps) => {
 
   const handleFavoriteToggle = () => {
     if (isFavorite) {
-      dispatch(removeFromFavorites(movie.id))
-      // Remove from localStorage
-      const storedFavorites = JSON.parse(localStorage.getItem("favorites") || "[]")
-      const updatedFavorites = storedFavorites.filter((id: number) => id !== movie.id)
-      localStorage.setItem("favorites", JSON.stringify(updatedFavorites))
+      dispatch(removeFromFavorites(favorite))
     } else {
-      dispatch(addToFavorites(movie.id))
-      // Add to localStorage
-      const storedFavorites = JSON.parse(localStorage.getItem("favorites") || "[]")
-      storedFavorites.push(movie.id)
-      localStorage.setItem("favorites", JSON.stringify(storedFavorites))
+      dispatch(addToFavorites(favorite))
     }
+    toggleStoredFavorite(favorite)
   }
 
   return (

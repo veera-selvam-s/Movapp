@@ -24,7 +24,13 @@ import GenreMenu from "./GenreMenu"
 import SearchBar from "./SearchBar"
 import SettingsModal from "./SettingsModal"
 
-const NavLink = ({ href, text, pathname }) => {
+interface NavLinkProps {
+    href: string
+    text: string
+    pathname: string
+}
+
+const NavLink = ({ href, text, pathname }: NavLinkProps) => {
     const isActive = pathname === href
 
     return (

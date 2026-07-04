@@ -14,6 +14,8 @@ import {
   removeFromFavorites,
 } from "@/redux/features/movieSlice";
 import type { RootState } from "@/redux/store";
+import { hasFavorite, toggleStoredFavorite } from "@/lib/favorites";
+import type { FavoriteItem, MediaType } from "@/lib/types";
 
 interface MovieCardProps {
   movie: {
@@ -27,7 +29,7 @@ interface MovieCardProps {
   type?: "movie" | "tvshow";
 }
 
-const StyledCard = styled(motion.div)(({ theme }) => ({
+const StyledCard = styled(motion.div)(() => ({
   position: "relative",
   overflow: "hidden",
   height: "100%",
@@ -76,7 +78,9 @@ const MovieCard = ({ movie, index = 0, type = "movie" }: MovieCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const dispatch = useDispatch();
   const favorites = useSelector((state: RootState) => state.movies.favorites);
-  const isFavorite = favorites.includes(movie.id);
+  const mediaType: MediaType = type === "tvshow" ? "tv" : "movie";
+  const favorite: FavoriteItem = { id: movie.id, mediaType };
+  const isFavorite = hasFavorite(favorites, favorite);
 
   const imageUrl = movie.poster_path
     ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
@@ -91,24 +95,12 @@ const MovieCard = ({ movie, index = 0, type = "movie" }: MovieCardProps) => {
     e.stopPropagation();
 
     if (isFavorite) {
-      dispatch(removeFromFavorites(movie.id));
-      // Remove from localStorage
-      const storedFavorites = JSON.parse(
-        localStorage.getItem("favorites") || "[]",
-      );
-      const updatedFavorites = storedFavorites.filter(
-        (id: number) => id !== movie.id,
-      );
-      localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
+      dispatch(removeFromFavorites(favorite));
     } else {
-      dispatch(addToFavorites(movie.id));
-      // Add to localStorage
-      const storedFavorites = JSON.parse(
-        localStorage.getItem("favorites") || "[]",
-      );
-      storedFavorites.push(movie.id);
-      localStorage.setItem("favorites", JSON.stringify(storedFavorites));
+      dispatch(addToFavorites(favorite));
     }
+
+    toggleStoredFavorite(favorite);
   };
 
   return (

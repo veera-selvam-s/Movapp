@@ -40,8 +40,6 @@ export default function MoviesPage() {
   const [sortBy, setSortBy] = useState<SortOption>("popularity.desc");
   const [totalPages, setTotalPages] = useState(1);
 
-  const API_KEY = "813e4d6e9a0fa4f3d4ee41fc05061863";
-
   const fetchMovies = useCallback(
     async (pageNum: number, reset = false) => {
       try {
@@ -49,9 +47,9 @@ export default function MoviesPage() {
         let url: string;
 
         if (filter === "all") {
-          url = `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&language=en-US&page=${pageNum}&sort_by=${sortBy}`;
+          url = `/api/tmdb/discover/movie?language=en-US&page=${pageNum}&sort_by=${sortBy}`;
         } else {
-          url = `https://api.themoviedb.org/3/movie/${filter}?api_key=${API_KEY}&language=en-US&page=${pageNum}`;
+          url = `/api/tmdb/movie/${filter}?language=en-US&page=${pageNum}`;
         }
 
         const res = await fetch(url);

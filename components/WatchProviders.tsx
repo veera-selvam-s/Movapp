@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { Box, Typography, Chip, Avatar, Skeleton } from "@mui/material"
-import { motion } from "framer-motion"
+import { motion, type Variants } from "framer-motion"
+import type { MediaType } from "@/lib/types"
 
 interface Provider {
     provider_id: number
@@ -12,22 +13,22 @@ interface Provider {
 
 interface WatchProvidersProps {
     movieId: number
+    mediaType?: MediaType
 }
 
-const WatchProviders = ({ movieId }: WatchProvidersProps) => {
+const WatchProviders = ({ movieId, mediaType = "movie" }: WatchProvidersProps) => {
     const [providers, setProviders] = useState<{
         flatrate?: Provider[]
         rent?: Provider[]
         buy?: Provider[]
     } | null>(null)
     const [loading, setLoading] = useState(true)
-    const [country, setCountry] = useState("US")
 
     useEffect(() => {
         const fetchWatchProviders = async () => {
             try {
                 const res = await fetch(
-                    `https://api.themoviedb.org/3/movie/${movieId}/watch/providers?api_key=813e4d6e9a0fa4f3d4ee41fc05061863`,
+                    `/api/tmdb/${mediaType === "tv" ? "tv" : "movie"}/${movieId}/watch/providers`,
                 )
 
                 if (!res.ok) {
@@ -38,7 +39,6 @@ const WatchProviders = ({ movieId }: WatchProvidersProps) => {
 
                 // Get user's country or default to US
                 const userCountry = navigator.language.split('-')[1] || "US"
-                setCountry(userCountry)
 
                 // Check if providers exist for user's country, otherwise default to US
                 const countryProviders = data.results[userCountry] || data.results["US"]
@@ -61,7 +61,7 @@ const WatchProviders = ({ movieId }: WatchProvidersProps) => {
         }
 
         fetchWatchProviders()
-    }, [movieId])
+    }, [movieId, mediaType])
 
     if (loading) {
         return (
@@ -95,7 +95,7 @@ const WatchProviders = ({ movieId }: WatchProvidersProps) => {
         return null
     }
 
-    const containerVariants = {
+    const containerVariants: Variants = {
         hidden: { opacity: 0 },
         visible: {
             opacity: 1,
@@ -106,7 +106,7 @@ const WatchProviders = ({ movieId }: WatchProvidersProps) => {
         },
     }
 
-    const itemVariants = {
+    const itemVariants: Variants = {
         hidden: { opacity: 0, y: 10 },
         visible: { opacity: 1, y: 0 },
     }

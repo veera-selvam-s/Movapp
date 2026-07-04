@@ -23,35 +23,28 @@ export default function Home() {
 
   useEffect(() => {
     const fetchMovies = async () => {
-      try {
-        const [
-          popularRes,
-          upcomingRes,
-          topRatedRes,
-          nowPlayingRes,
-          celebritiesRes,
-          trendingRes,
-        ] = await Promise.all([
-          fetch(
-              `https://api.themoviedb.org/3/movie/popular?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&page=1`,
-          ),
-          fetch(
-              `https://api.themoviedb.org/3/movie/upcoming?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&page=1`,
-          ),
-          fetch(
-              `https://api.themoviedb.org/3/movie/top_rated?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&page=1`,
-          ),
-          fetch(
-              `https://api.themoviedb.org/3/movie/now_playing?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&page=1`,
-          ),
-          fetch(
-              `https://api.themoviedb.org/3/person/popular?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&page=1`,
-          ),
-          fetch(
-              `https://api.themoviedb.org/3/trending/movie/week?api_key=813e4d6e9a0fa4f3d4ee41fc05061863`,
-          ),
-        ])
+      const parseResults = (payload: unknown): Movie[] => {
+        if (!payload || typeof payload !== "object") {
+          return []
+        }
 
+        const maybeResults = (payload as { results?: unknown }).results
+        return Array.isArray(maybeResults) ? (maybeResults as Movie[]) : []
+      }
+
+      const fetchCollection = async (url: string) => {
+        const res = await fetch(url)
+        const data = await res.json()
+
+        if (!res.ok) {
+          const message = typeof data?.error === "string" ? data.error : `Request failed for ${url}`
+          throw new Error(message)
+        }
+
+        return data
+      }
+
+      try {
         const [
           popularData,
           upcomingData,
@@ -60,28 +53,35 @@ export default function Home() {
           celebritiesData,
           trendingData,
         ] = await Promise.all([
-          popularRes.json(),
-          upcomingRes.json(),
-          topRatedRes.json(),
-          nowPlayingRes.json(),
-          celebritiesRes.json(),
-          trendingRes.json(),
+          fetchCollection(`/api/tmdb/movie/popular?language=en-US&page=1`),
+          fetchCollection(`/api/tmdb/movie/upcoming?language=en-US&page=1`),
+          fetchCollection(`/api/tmdb/movie/top_rated?language=en-US&page=1`),
+          fetchCollection(`/api/tmdb/movie/now_playing?language=en-US&page=1`),
+          fetchCollection(`/api/tmdb/person/popular?language=en-US&page=1`),
+          fetchCollection(`/api/tmdb/trending/movie/week`),
         ])
 
-        setPopularMovies(popularData.results)
-        setUpcomingMovies(upcomingData.results)
-        setTopRatedMovies(topRatedData.results)
-        setNowPlayingMovies(nowPlayingData.results)
-        setPopularCelebrities(celebritiesData.results)
-        setFanFavorites(trendingData.results)
+        const popularResults = parseResults(popularData)
+        const upcomingResults = parseResults(upcomingData)
+        const topRatedResults = parseResults(topRatedData)
+        const nowPlayingResults = parseResults(nowPlayingData)
+        const celebrityResults = parseResults(celebritiesData)
+        const trendingResults = parseResults(trendingData)
+
+        setPopularMovies(popularResults)
+        setUpcomingMovies(upcomingResults)
+        setTopRatedMovies(topRatedResults)
+        setNowPlayingMovies(nowPlayingResults)
+        setPopularCelebrities(celebrityResults)
+        setFanFavorites(trendingResults)
 
         // Store all movies in Redux for use in favorites
         const allMovies = [
-          ...popularData.results,
-          ...upcomingData.results,
-          ...topRatedData.results,
-          ...nowPlayingData.results,
-          ...trendingData.results,
+          ...popularResults,
+          ...upcomingResults,
+          ...topRatedResults,
+          ...nowPlayingResults,
+          ...trendingResults,
         ]
 
         // Remove duplicates by id
@@ -91,6 +91,12 @@ export default function Home() {
         setLoading(false)
       } catch (error) {
         console.error("Error fetching movies:", error)
+        setPopularMovies([])
+        setUpcomingMovies([])
+        setTopRatedMovies([])
+        setNowPlayingMovies([])
+        setPopularCelebrities([])
+        setFanFavorites([])
         setLoading(false)
       }
     }

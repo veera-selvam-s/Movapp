@@ -27,7 +27,7 @@ export default function CategoryPage() {
         const fetchGenreName = async () => {
             try {
                 const res = await fetch(
-                    `https://api.themoviedb.org/3/genre/movie/list?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US`,
+                    `/api/tmdb/genre/movie/list?language=en-US`,
                 )
 
                 if (!res.ok) {
@@ -50,7 +50,7 @@ export default function CategoryPage() {
             setLoading(true)
             try {
                 const res = await fetch(
-                    `https://api.themoviedb.org/3/discover/movie?api_key=813e4d6e9a0fa4f3d4ee41fc05061863&language=en-US&sort_by=${sortBy}&include_adult=false&include_video=false&page=${page}&with_genres=${id}`,
+                    `/api/tmdb/discover/movie?language=en-US&sort_by=${sortBy}&include_adult=false&include_video=false&page=${page}&with_genres=${id}`,
                 )
 
                 if (!res.ok) {
